@@ -24,3 +24,42 @@ prompt = "Remove any objects covering the person's face while maintaining natura
 id = "neon-cafe"
 type = "generate"
 prompt = "A photorealistic cozy coffee shop storefront on a rainy evening, a glowing neon sign that reads 'OPEN', wet pavement reflecting the warm light."
+
+# ── 미테스트 6개 기능 추가 (2026-06-19) ──────────────────────────────
+# Samsung Photo Editor 기능 미러링. edit 입력은 test_data/bookshelf.jpg (스크린샷 크롭).
+# 배경: docs/superpowers/specs/2026-06-19-six-feature-cases-design.md
+
+# 객체 추가 — 빈 칸에 새 사물 추가
+[[case]]
+id = "bookshelf-add-object"
+type = "edit"
+image = "test_data/bookshelf.jpg"
+prompt = "Add a small green potted plant on the empty shelf space, matching the existing lighting and perspective."
+
+# 객체 이동 — 주의: 이 API들은 픽셀을 옮기기보다 재생성하므로 결과가 느슨할 수 있음(클라우드 API 한계 노출용으로 유지)
+[[case]]
+id = "bookshelf-move-object"
+type = "edit"
+image = "test_data/bookshelf.jpg"
+prompt = "Move the standing figures from the lower shelf up to the empty top-right cubby; keep everything else unchanged."
+
+# 이미지 확장(배경 채우기) — 1024² 고정이라 진짜 확장이 아닌 '주변 더 보여주기' 근사
+[[case]]
+id = "bookshelf-expand"
+type = "edit"
+image = "test_data/bookshelf.jpg"
+prompt = "Zoom out and reveal more of the surrounding room around this bookshelf, naturally continuing the walls, floor, and furniture."
+
+# 스타일 변환 — 대표 1종(수채화)
+[[case]]
+id = "bookshelf-style-watercolor"
+type = "edit"
+image = "test_data/bookshelf.jpg"
+prompt = "Repaint this photo as a soft watercolor painting, preserving the composition."
+
+
+# 날씨·시간 반영 배경 생성(generate, 입력 이미지 없음)
+[[case]]
+id = "weather-wallpaper-rainy-dusk"
+type = "generate"
+prompt = "A serene 1:1 phone wallpaper of a city skyline at rainy dusk — soft purple-blue twilight, gentle rain streaks, glowing window lights, minimalist ambient style."

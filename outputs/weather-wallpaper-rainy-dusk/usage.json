@@ -1,0 +1,103 @@
+[
+  {
+    "provider": "openai",
+    "model": "gpt-image-2",
+    "quality": "high",
+    "path": "outputs/weather-wallpaper-rainy-dusk/gpt-image-2.png",
+    "input_tokens": 40,
+    "output_tokens": 7024,
+    "total_tokens": 7064,
+    "est_cost_usd": 0.2109,
+    "elapsed_sec": 171.83
+  },
+  {
+    "provider": "gemini",
+    "model": "gemini-3-pro-image",
+    "path": "outputs/weather-wallpaper-rainy-dusk/gemini-3-pro-image.png",
+    "prompt_tokens": 35,
+    "candidates_tokens": 1239,
+    "total_tokens": 1363,
+    "est_cost_usd": 0.1345,
+    "elapsed_sec": 14.62
+  },
+  {
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-image",
+    "path": "outputs/weather-wallpaper-rainy-dusk/gemini-3.1-flash-image.png",
+    "prompt_tokens": 35,
+    "candidates_tokens": 1508,
+    "total_tokens": 1543,
+    "est_cost_usd": 0.0672,
+    "elapsed_sec": 8.8
+  },
+  {
+    "provider": "openai",
+    "model": "gpt-image-2-low",
+    "quality": "low",
+    "path": "outputs/weather-wallpaper-rainy-dusk/gpt-image-2-low.png",
+    "input_tokens": 40,
+    "output_tokens": 196,
+    "total_tokens": 236,
+    "est_cost_usd": 0.0061,
+    "elapsed_sec": 18.41
+  },
+  {
+    "provider": "openai",
+    "model": "gpt-image-2-medium",
+    "quality": "medium",
+    "path": "outputs/weather-wallpaper-rainy-dusk/gpt-image-2-medium.png",
+    "input_tokens": 40,
+    "output_tokens": 1756,
+    "total_tokens": 1796,
+    "est_cost_usd": 0.0529,
+    "elapsed_sec": 55.46
+  },
+  {
+    "provider": "openai",
+    "endpoint": "proxy",
+    "model": "gpt-image-2.5-flare",
+    "quality": "high",
+    "path": "outputs/weather-wallpaper-rainy-dusk/gpt-image-2.5-flare.png",
+    "input_tokens": 40,
+    "output_tokens": 1756,
+    "total_tokens": 1796,
+    "est_cost_usd": 0.0529,
+    "elapsed_sec": 24.4
+  },
+  {
+    "provider": "openai",
+    "endpoint": "proxy",
+    "model": "gpt-image-2.5-sunburst",
+    "quality": "high",
+    "path": "outputs/weather-wallpaper-rainy-dusk/gpt-image-2.5-sunburst.png",
+    "input_tokens": 40,
+    "output_tokens": 1756,
+    "total_tokens": 1796,
+    "est_cost_usd": 0.0529,
+    "elapsed_sec": 41.05
+  },
+  {
+    "provider": "openai",
+    "endpoint": "proxy",
+    "model": "gpt-image-2.5-flare-max",
+    "quality": "max",
+    "path": "outputs/weather-wallpaper-rainy-dusk/gpt-image-2.5-flare-max.png",
+    "input_tokens": 40,
+    "output_tokens": 7024,
+    "total_tokens": 7064,
+    "est_cost_usd": 0.2109,
+    "elapsed_sec": 56.41
+  },
+  {
+    "provider": "openai",
+    "endpoint": "proxy",
+    "model": "gpt-image-2.5-sunburst-max",
+    "quality": "max",
+    "path": "outputs/weather-wallpaper-rainy-dusk/gpt-image-2.5-sunburst-max.png",
+    "input_tokens": 40,
+    "output_tokens": 7024,
+    "total_tokens": 7064,
+    "est_cost_usd": 0.2109,
+    "elapsed_sec": 121.13
+  }
+]

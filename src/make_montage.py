@@ -32,7 +32,8 @@ DEFAULT_MODELS = [
     os.getenv("GEMINI_PRO_IMAGE_MODEL", "gemini-3-pro-image"),
     os.getenv("GEMINI_FLASH_IMAGE_MODEL", "gemini-3.1-flash-image"),
 ]
-QUALITY_ORDER = {"low": 0, "medium": 1, "high": 2}
+# GPT-Image-2.5 는 xhigh/max 를 추가로 지원한다(gpt-image-2 에는 없음).
+QUALITY_ORDER = {"low": 0, "medium": 1, "high": 2, "xhigh": 3, "max": 4}
 
 # 한글+라틴을 한 폰트로 렌더링 (tofu 방지)
 NANUM = "/usr/share/fonts/truetype/nanum/NanumGothic.ttf"
@@ -106,9 +107,21 @@ def _quality_of(row: dict) -> str | None:
     return "high" if _provider_of(row) == "openai" else None
 
 
+def _base_model_of(row: dict) -> str:
+    """라벨에서 '-<quality>' 접미사를 떼어 실제 모델명을 얻는다.
+    (예: gpt-image-2-low → gpt-image-2, gpt-image-2.5-flare → 그대로)"""
+    model = row["model"]
+    for q in QUALITY_ORDER:
+        if model.endswith(f"-{q}"):
+            return model[: -(len(q) + 1)]
+    return model
+
+
 def _label_of(row: dict) -> str:
+    # 모델명은 행에서 직접 얻는다. OPENAI_MODEL 로 고정하면 gpt-image-2.5 결과가
+    # 'gpt-image-2' 로 오표기된다.
     if _provider_of(row) == "openai":
-        return f"{OPENAI_MODEL} ({_quality_of(row)})"
+        return f"{_base_model_of(row)} ({_quality_of(row)})"
     return row["model"]
 
 
@@ -133,9 +146,10 @@ def build_montage(case: dict) -> None:
     else:
         rows = [{"model": m} for m in case.get("models", DEFAULT_MODELS)]
 
+    # 같은 모델의 quality 변형끼리 묶이도록 (모델명, quality) 순으로 정렬한다.
     openai_rows = sorted(
         [r for r in rows if _provider_of(r) == "openai"],
-        key=lambda r: QUALITY_ORDER.get(_quality_of(r), 9),
+        key=lambda r: (_base_model_of(r), QUALITY_ORDER.get(_quality_of(r), 9)),
     )
     gemini_rows = [r for r in rows if _provider_of(r) == "gemini"]
 

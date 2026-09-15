@@ -1,0 +1,103 @@
+[
+  {
+    "provider": "openai",
+    "model": "gpt-image-2",
+    "quality": "high",
+    "path": "outputs/bookshelf-expand/gpt-image-2.png",
+    "input_tokens": 1390,
+    "output_tokens": 7024,
+    "total_tokens": 8414,
+    "est_cost_usd": 0.2218,
+    "elapsed_sec": 181.07
+  },
+  {
+    "provider": "gemini",
+    "model": "gemini-3-pro-image",
+    "path": "outputs/bookshelf-expand/gemini-3-pro-image.png",
+    "prompt_tokens": 282,
+    "candidates_tokens": 1274,
+    "total_tokens": 1727,
+    "est_cost_usd": 0.135,
+    "elapsed_sec": 16.02
+  },
+  {
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-image",
+    "path": "outputs/bookshelf-expand/gemini-3.1-flash-image.png",
+    "prompt_tokens": 282,
+    "candidates_tokens": 1493,
+    "total_tokens": 1775,
+    "est_cost_usd": 0.0673,
+    "elapsed_sec": 10.26
+  },
+  {
+    "provider": "openai",
+    "model": "gpt-image-2-low",
+    "quality": "low",
+    "path": "outputs/bookshelf-expand/gpt-image-2-low.png",
+    "input_tokens": 1390,
+    "output_tokens": 196,
+    "total_tokens": 1586,
+    "est_cost_usd": 0.0169,
+    "elapsed_sec": 55.36
+  },
+  {
+    "provider": "openai",
+    "model": "gpt-image-2-medium",
+    "quality": "medium",
+    "path": "outputs/bookshelf-expand/gpt-image-2-medium.png",
+    "input_tokens": 1390,
+    "output_tokens": 1756,
+    "total_tokens": 3146,
+    "est_cost_usd": 0.0637,
+    "elapsed_sec": 69.02
+  },
+  {
+    "provider": "openai",
+    "endpoint": "proxy",
+    "model": "gpt-image-2.5-flare",
+    "quality": "high",
+    "path": "outputs/bookshelf-expand/gpt-image-2.5-flare.png",
+    "input_tokens": 1399,
+    "output_tokens": 1756,
+    "total_tokens": 3155,
+    "est_cost_usd": 0.0638,
+    "elapsed_sec": 24.59
+  },
+  {
+    "provider": "openai",
+    "endpoint": "proxy",
+    "model": "gpt-image-2.5-sunburst",
+    "quality": "high",
+    "path": "outputs/bookshelf-expand/gpt-image-2.5-sunburst.png",
+    "input_tokens": 1399,
+    "output_tokens": 1756,
+    "total_tokens": 3155,
+    "est_cost_usd": 0.0638,
+    "elapsed_sec": 44.88
+  },
+  {
+    "provider": "openai",
+    "endpoint": "proxy",
+    "model": "gpt-image-2.5-flare-max",
+    "quality": "max",
+    "path": "outputs/bookshelf-expand/gpt-image-2.5-flare-max.png",
+    "input_tokens": 1399,
+    "output_tokens": 7024,
+    "total_tokens": 8423,
+    "est_cost_usd": 0.2218,
+    "elapsed_sec": 66.08
+  },
+  {
+    "provider": "openai",
+    "endpoint": "proxy",
+    "model": "gpt-image-2.5-sunburst-max",
+    "quality": "max",
+    "path": "outputs/bookshelf-expand/gpt-image-2.5-sunburst-max.png",
+    "input_tokens": 1399,
+    "output_tokens": 7024,
+    "total_tokens": 8423,
+    "est_cost_usd": 0.2218,
+    "elapsed_sec": 117.18
+  }
+]

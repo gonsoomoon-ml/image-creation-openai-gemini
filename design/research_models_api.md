@@ -20,6 +20,8 @@
 
 | Name | Model ID | Status | Notes |
 |---|---|---|---|
+| GPT Image 2.5 Flare | `gpt-image-2.5-flare` | **GA** | 속도 최적화(small). quality 5단(`low`~`max`)+`auto`. `images.edit` 및 inpainting 지원. 실측: `gpt-image-2` 대비 동일 등급에서 **2.4~2.9배 빠름**, 비용은 동일. |
+| GPT Image 2.5 Sunburst | `gpt-image-2.5-sunburst` | **GA** | 품질 최적화(base). Flare 와 단가·토큰 동일, 실측 **1.5배 느림**. quality 5단+`auto`, inpainting 지원. |
 | GPT Image 2 | `gpt-image-2` | **GA (default/recommended)** | Flagship, released 2026-04-21. Reasoning step, strong photorealism + text rendering, image-to-image. Always processes inputs at high fidelity (you **cannot** set `input_fidelity`). **Does NOT support `background="transparent"`**. |
 | GPT Image 1.5 | `gpt-image-1.5` | **Deprecated** (announced 2026-06-02, shutdown **2026-12-01**) | Still callable. Supports `input_fidelity` (high/low) and **transparent background**. Use only when you need those features. |
 | GPT Image 1 Mini | `gpt-image-1-mini` | **Deprecated** (shutdown 2026-12-01) | Cheapest GPT-image model. No `input_fidelity`. |
@@ -88,6 +90,8 @@ print("edit usage:", edit.usage)
 
 | Model | Text in | Image in | Cached image in | Image out | Text out |
 |---|---|---|---|---|---|
+| `gpt-image-2.5-flare` | $5.00 | $8.00 | $2.00 | $30.00 | — |
+| `gpt-image-2.5-sunburst` | $5.00 | $8.00 | $2.00 | $30.00 | — |
 | `gpt-image-2` | $5.00 | $8.00 | $2.00 | $30.00 | — (no separate text-out rate) |
 | `gpt-image-1.5` | $5.00 | $8.00 | $2.00 | $32.00 | **$10.00** |
 | `gpt-image-1` | $5.00 | $10.00 | $2.50 | $40.00 | — |
@@ -96,6 +100,36 @@ print("edit usage:", edit.usage)
 Batch API는 약 50% 할인. `gpt-image-2`의 1024×1024 이미지당 추정치: **low ~$0.006, medium ~$0.053, high ~$0.211**(세로/가로는 *더 저렴*: high ~$0.165). gpt-image-2에서는 1024×1024가 가장 비싼 종횡비입니다.
 
 > **검증 수정 적용:** 한 1차 조사 결과는 gpt-image-2 high 1024²를 ~$0.28로 주장했지만 이는 과대평가이며, 토큰 기반 수치는 **~$0.211**입니다.
+
+### ⚠️ quality 사다리가 모델 간에 어긋난다 (실측 2026-09-15)
+
+세 모델의 per-token 단가는 **완전히 동일**하다. 따라서 비용 차이는 오직 **출력 토큰 수**에서 발생하는데,
+`gpt-image-2`(3단)와 GPT-Image-2.5(5단+auto)는 **같은 quality 이름이 같은 등급을 뜻하지 않는다.**
+
+1024×1024 편집 기준 실측 출력 토큰 (9개 케이스에서 모두 동일 — 출력 토큰은 내용이 아니라 **해상도 + quality 등급만의 함수**):
+
+| quality 이름 | `gpt-image-2` | `gpt-image-2.5-*` |
+|---|---:|---:|
+| `low` | 196 | — (미측정) |
+| `medium` | **1,756** | — (미측정) |
+| `high` | **7,024** | **1,756** |
+| `xhigh` | 미지원 | — (미측정) |
+| `max` | 미지원 | **7,024** |
+
+→ **`2.5` 의 `high` = `gpt-image-2` 의 `medium`**, **`2.5` 의 `max` = `gpt-image-2` 의 `high`**.
+사다리가 정확히 한 칸 내려간 뒤 위쪽에 `xhigh`/`max` 가 추가된 형태다.
+
+**비교 시 주의:** quality 이름을 그대로 맞추면 "중간 등급 vs 최상 등급"을 비교하게 된다.
+동일 등급 비교는 `2.5 high ↔ gpt-image-2 medium`, `2.5 max ↔ gpt-image-2 high` 로 짝지어야 한다.
+
+동일 등급에서 비용은 같고 **속도만 차이난다** (cat-fullbody 편집, 1024²):
+
+| 등급 | `gpt-image-2` | `gpt-image-2.5-flare` | 배속 |
+|---|---:|---:|---:|
+| 중간 (1,756 tok · $0.0559) | 51.4s | 21.2s | **2.4×** |
+| 최상 (7,024 tok · $0.2139) | 136.3s | 47.8s | **2.9×** |
+
+공개된 "지연 50% 감소" 주장보다 실측 개선폭이 크다.
 
 ### 사용량 리포팅
 
@@ -130,6 +164,7 @@ Python: dict 키가 아니라 속성으로 접근합니다(`gen.usage.input_toke
 |---|---|---|---|
 | Gemini 3 Pro Image (Nano Banana Pro) | `gemini-3-pro-image` | **GA** (2026-05-28) | Best quality, thinking/reasoning, SOTA text rendering, up to **14** reference inputs, 1K/2K/4K, Google Search grounding. Generation **and** editing via `generate_content`. |
 | Gemini 3.1 Flash Image (Nano Banana 2) | `gemini-3.1-flash-image` | **GA** (2026-05-28) | Fast/high-volume, near-Pro quality, 0.5K/1K/2K/4K, widest aspect-ratio set, video-to-image input. |
+| Gemini 3.1 Flash-Lite Image (Nano Banana 2 Lite) | `gemini-3.1-flash-lite-image` | **GA** (2026-06-30) | 최고속(~4s)·최저가 네이티브 편집/생성. input $0.25 / image-out $30 per 1M. |
 | Gemini 2.5 Flash Image (original Nano Banana) | `gemini-2.5-flash-image` | **GA** (2025-10-02) | Cheapest native model, cleanest token story (1290 tokens/1K image). *(Uncertain: secondary sources cite a 2026-10-02 Gemini-API shutdown with replacement `gemini-3.1-flash-image`; not confirmed on the primary changelog — verify the models page before pinning.)* |
 | Imagen 4 Standard | `imagen-4.0-generate-001` | GA | Text-to-image diffusion via `generate_images`. **Generate-only** (no native edit in the Developer API). |
 | Imagen 4 Fast | `imagen-4.0-fast-generate-001` | GA | Cheapest tier ($0.02/image). |
@@ -200,6 +235,7 @@ imagen.generated_images[0].image.save("imagen4.png")
 |---|---|---|---|---|
 | `gemini-2.5-flash-image` | $0.30 | $30/1M | **$0.039** (1290 tok @1K) | $0.0195/image |
 | `gemini-3.1-flash-image` | $0.50 | $60/1M | $0.045 (0.5K) / **$0.067 (1K)** / $0.101 (2K) / $0.151 (4K) | ~50% off ($30/1M) |
+| `gemini-3.1-flash-lite-image` | $0.25 | $30/1M | $0.034 (1K) | — |
 | `gemini-3-pro-image` | $2.00 | $120/1M | **$0.134 (1K/2K)** / $0.24 (4K) | $0.067 (1K/2K) / $0.12 (4K) |
 | `imagen-4.0-fast-generate-001` | — | flat | **$0.02/image** | — |
 | `imagen-4.0-generate-001` | — | flat | $0.04/image | — |
